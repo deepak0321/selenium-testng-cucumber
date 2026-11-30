@@ -1,5 +1,6 @@
 package testng.tests;
 
+import io.qameta.allure.*;
 import models.User;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -10,10 +11,15 @@ import testng.builders.UserBuilder;
 import testng.providers.UserDataProvider;
 import utils.JsonReader;
 
+@Epic("Practice App")
+@Feature("Forms")
 public class FormsTest extends BaseTest {
 
 
     @Test(description = "Forms Input Test")
+    @Story("Personal details")
+    @Severity(SeverityLevel.CRITICAL)
+    @Owner("deepak")
     public void formsTest() {
         User user = JsonReader.read("test-data/json/user.json", User.class);
         HomePage homePage = new HomePage();

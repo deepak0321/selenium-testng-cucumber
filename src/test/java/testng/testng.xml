@@ -1,9 +1,20 @@
-<suite name="Test Suite" parallel="methods" thread-count="4">
-    <test name="Demo Test 2">
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.1.dtd">
+<suite name="Test Suite" parallel="methods" thread-count="4" data-provider-thread-count="4">
+    <listeners>
+        <listener class-name="testng.listeners.LoggingListener"/>
+    </listeners>
+    <test name="QA Playground Tests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <include name="regression"/>
+            </run>
+        </groups>
         <classes>
             <class name="testng.tests.ShadowDomTest"/>
             <class name="testng.tests.DynamicWaitsTest"/>
             <class name="testng.tests.FormsTest"/>
+            <class name="testng.tests.DriverIsolationTest"/>
         </classes>
     </test>
 </suite>

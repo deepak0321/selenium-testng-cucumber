@@ -1,5 +1,7 @@
 package pages;
 
+import io.qameta.allure.*;
+import io.qameta.allure.Step;
 import models.User;
 import org.openqa.selenium.By;
 
@@ -15,6 +17,7 @@ public class FormsPage extends BasePage {
     private final By saveDetailsButton = By.id("personalSubmitBtn");
     private final By successMessage = By.cssSelector("#personalResult"); // adjust
 
+    @Step("Fill personal details for {user}")
     public void fillPersonalDetailsForm(User user) {
         type(firstNameInput, user.getFirstName());
         type(lastNameInput, user.getLastName());
@@ -24,6 +27,7 @@ public class FormsPage extends BasePage {
         click(saveDetailsButton);
     }
 
+    @Step("Read success message")
     public boolean isSuccess() {
         return isVisible(successMessage);
     }

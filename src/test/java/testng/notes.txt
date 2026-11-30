@@ -1,1 +1,12 @@
 alwaysRun = true -> Execute this method even if dependent methods/groups fail or are skipped.
+
+What is a Listener? A Listener is a class that listens to TestNG events and performs actions automatically. Register Listener -> Annotation || testng.xml
+
+Listeners help perform common framework actions without writing duplicate code.
+
+Examples:
+
+Screenshot on failure
+Logging
+Retry failed tests
+Allure reporting

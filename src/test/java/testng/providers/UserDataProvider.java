@@ -14,7 +14,7 @@ public class UserDataProvider {
 
     private static final String EXCEL_USERS_FILE_PATH = "test-data/excel/Users.xlsx";
 
-    @DataProvider(name = "users")
+    @DataProvider(name = "users", parallel = true)
     public static Object[][] users() {
 
         List<User> users = JsonReader.read(JSON_USERS_FILE_PATH, new TypeReference<List<User>>() {});
@@ -22,7 +22,7 @@ public class UserDataProvider {
         return users.stream().map(user -> new Object[]{user}).toArray(Object[][]::new);
     }
 
-    @DataProvider(name = "excelUsers")
+    @DataProvider(name = "excelUsers",parallel = true)
     public static Object[][] excelUsers() {
 
         return ExcelDataProvider.getData(EXCEL_USERS_FILE_PATH, "Users", User.class);

@@ -4,7 +4,7 @@ import org.openqa.selenium.By;
 
 public class DynamicWaitsPage extends BasePage {
 
-    private final By heading = By.tagName("h1");
+    private final By heading = By.xpath("//h1[text()='How to Handle Dynamic Waits in Selenium and Playwright']");
     private final By triggerDelayButton = By.cssSelector("[data-testid='dw-trigger-delayed']");
     private final By delayedResult = By.id("dw-delayed-result");
     private final By triggerSpinnerButton = By.cssSelector("[data-testid='dw-trigger-spinner']");

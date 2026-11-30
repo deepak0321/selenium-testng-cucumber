@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+
+    <Properties>
+        <Property name="logDir">target/logs</Property>
+        <Property name="pattern">%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%t] [%X{test}] %c{1} - %msg%n</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${pattern}"/>
+        </Console>
+
+        <RollingFile name="File"
+                     fileName="${logDir}/automation.log"
+                     filePattern="${logDir}/automation-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="${pattern}"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="20MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+
+        <Routing name="PerTest">
+            <Routes pattern="$${ctx:testFile:-_framework}">
+                <Route>
+                    <File name="File-${ctx:testFile:-_framework}"
+                          fileName="${logDir}/tests/${ctx:testFile:-_framework}.log"
+                          append="false">
+                        <PatternLayout pattern="${pattern}"/>
+                    </File>
+                </Route>
+            </Routes>
+            <IdlePurgePolicy timeToLive="2" timeUnit="minutes"/>
+        </Routing>
+    </Appenders>
+
+    <Loggers>
+        <Root level="${sys:log.level:-info}">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+            <AppenderRef ref="PerTest"/>
+        </Root>
+
+        <!-- Quiet noisy third-party libraries -->
+        <Logger name="org.openqa.selenium" level="warn"/>
+        <Logger name="io.netty" level="warn"/>
+    </Loggers>
+</Configuration>

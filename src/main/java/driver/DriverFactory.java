@@ -9,21 +9,26 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import utils.ConfigReader;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 
 public class DriverFactory {
 
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
+    private static final Logger log = LoggerFactory.getLogger(DriverFactory.class);
 
     private DriverFactory() {
     }
 
     public static void createDriver() {
+        String browser = ConfigReader.getConfigValue("browser").toLowerCase();
+        boolean headless = Boolean.parseBoolean(ConfigReader.getConfigValue("headless"));
+
+        log.info("Starting browser: {}", browser);
 
         WebDriver existing = DRIVER.get();
         if (existing != null) return;
-
-        String browser = ConfigReader.getConfigValue("browser").toLowerCase();
-        boolean headless = Boolean.parseBoolean(ConfigReader.getConfigValue("headless"));
 
         WebDriver webDriver = build(browser, headless);
         if (!headless) {
@@ -52,7 +57,6 @@ public class DriverFactory {
     }
 
     private static WebDriver build(String browser, boolean headless) {
-
         switch (browser) {
             case "chrome": {
                 ChromeOptions options = new ChromeOptions();

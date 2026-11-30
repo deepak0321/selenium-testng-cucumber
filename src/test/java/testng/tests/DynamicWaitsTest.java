@@ -46,7 +46,7 @@ public class DynamicWaitsTest extends BaseTest {
         Assert.assertTrue(text.contains("Submit clicked after wait"), "Unexpected submit element text: " + text);
     }
 
-    @Test(description = "Race element text can be read once it is visible")
+    @Test(description = "Race element text can be read once it is visible",groups = {"regression"})
     public void raceElementTextIsReadable() {
         DynamicWaitsPage dynamicWaitsPage = openDynamicWaitsPage();
 

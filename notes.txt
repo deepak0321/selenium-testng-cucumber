@@ -123,3 +123,11 @@ Parallel Execution
 Listeners
 
 TestNG is a Java testing framework that works with Selenium to manage test execution. Selenium is responsible for browser automation, while TestNG provides test organization, annotations, assertions, parallel execution, data-driven testing through DataProviders, grouping, reporting, and listener support. In automation frameworks, TestNG acts as the test runner and Selenium acts as the browser automation tool.
+
+SLF4J = Simple Logging Facade for Java, It's an abstraction layer. It only provides a common API.
+
+Allure Provides Rich Visibility
+
+Allure provides detailed execution reports with steps, screenshots, logs, request/response attachments, and historical trends, making debugging and stakeholder reporting much easier than default TestNG reports.
+
+ChromeDriver controls a local browser, and RemoteWebDriver controls a browser on the Grid.

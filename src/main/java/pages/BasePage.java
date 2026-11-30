@@ -9,11 +9,15 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import utils.ConfigReader;
 
 import java.time.Duration;
 
 public abstract class BasePage {
+
+    private static final Logger log = LoggerFactory.getLogger(BasePage.class);
 
     protected final WebDriver driver;
     protected final WebDriverWait wait;
@@ -24,6 +28,7 @@ public abstract class BasePage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(seconds));
         // retry instead of failing when the DOM refreshes under us
         this.wait.ignoring(StaleElementReferenceException.class, NoSuchShadowRootException.class);
+        log.debug("{} created, explicit wait = {}s", getClass().getSimpleName(), seconds);
     }
 
     public abstract boolean isPageLoaded();
@@ -31,38 +36,51 @@ public abstract class BasePage {
     // ---------- wait helpers ----------
 
     protected WebElement waitForVisible(By locator) {
+        log.debug("Waiting for visible: {}", locator);
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
     protected void waitForInvisible(By locator) {
+        log.debug("Waiting for invisible: {}", locator);
         wait.until(ExpectedConditions.invisibilityOfElementLocated(locator));
     }
 
     protected WebElement waitForClickable(By locator) {
+        log.debug("Waiting for clickable: {}", locator);
         return wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
 
     // ---------- actions ----------
 
     protected void click(By locator) {
+        log.info("Click {}", locator);
         waitForClickable(locator).click();
     }
 
     protected void click(WebElement element) {
+        log.info("Click element {}", element);
         wait.until(ExpectedConditions.elementToBeClickable(element)).click();
     }
 
+    private static boolean looksSensitive(By locator) {
+        String s = locator.toString().toLowerCase();
+        return s.contains("password") || s.contains("pwd") || s.contains("otp") || s.contains("token");
+    }
+
     protected void type(By locator, String value) {
+        log.info("Type '{}' into {}", looksSensitive(locator) ? "[MASKED]" : value, locator);
         WebElement element = waitForVisible(locator);
         element.clear();
         element.sendKeys(value);
     }
 
     protected String text(By locator) {
-        return wait.until(d -> {
+        String value = wait.until(d -> {
             WebElement element = d.findElement(locator);
             return element.isDisplayed() ? element.getText() : null;   // null means retry
         });
+        log.debug("Text of {} = '{}'", locator, value);
+        return value;
     }
 
     // ---------- state checks (return false instead of throwing) ----------
@@ -71,6 +89,7 @@ public abstract class BasePage {
         try {
             return waitForVisible(locator).isDisplayed();
         } catch (TimeoutException e) {
+            log.warn("Not visible within timeout: {}", locator);
             return false;
         }
     }
@@ -79,6 +98,7 @@ public abstract class BasePage {
         try {
             return wait.until(ExpectedConditions.invisibilityOfElementLocated(locator));
         } catch (TimeoutException e) {
+            log.warn("Still visible after timeout: {}", locator);
             return false;
         }
     }
@@ -86,6 +106,7 @@ public abstract class BasePage {
     // ---------- shadow DOM ----------
 
     protected WebElement findShadowElement(By hostLocator, By innerLocator) {
+        log.debug("Finding shadow element {} inside host {}", innerLocator, hostLocator);
         WebElement host = wait.until(ExpectedConditions.presenceOfElementLocated(hostLocator));
         return wait.until(d -> host.getShadowRoot().findElement(innerLocator));
     }
