@@ -131,3 +131,61 @@ Allure Provides Rich Visibility
 Allure provides detailed execution reports with steps, screenshots, logs, request/response attachments, and historical trends, making debugging and stakeholder reporting much easier than default TestNG reports.
 
 ChromeDriver controls a local browser, and RemoteWebDriver controls a browser on the Grid.
+
+
+Implemented Selenium Grid using Docker Compose
+for distributed and parallel browser execution.
+
+Integrated RemoteWebDriver with ThreadLocal DriverFactory
+to support local and containerized execution.
+
+Configured Chrome and Firefox nodes through Docker
+and executed TestNG/Cucumber suites against Selenium Grid.
+
+Docker as a lightweight virtual machine for applications.
+
+Works on my machine 😎
+Fails on another machine 😭
+
+because versions differ.
+
+Docker solves this.
+
+With Docker:
+
+Everyone uses same image
+
+Windows Subsystem for Linux
+
+It allows Linux to run inside Windows.
+
+Docker Desktop nowadays uses WSL2.
+
+up
+
+Create and start containers.
+
+-d
+
+Detached mode.
+
+Runs in background.
+
+Grid is only a route
+
+Docker is a containerization platform used to package applications and dependencies into portable containers. In automation frameworks, Docker is commonly used to run Selenium Grid, browser nodes, and test execution environments consistently across developer machines and CI/CD pipelines. Selenium Grid provides distributed and parallel execution across multiple browsers. Docker Compose is used to provision the Hub and browser nodes with a single command. In production, tests are usually triggered from Jenkins or another CI/CD tool, executed on Dockerized Selenium Grid infrastructure, and results are published to reporting tools such as Allure or Azure DevOps.
+
+Vertical scaling means increasing CPU/RAM of an existing machine. Horizontal scaling means adding more nodes/machines and distributing the workload.
+
+ThreadLocal provides thread safety by maintaining a separate WebDriver instance for each execution thread, allowing reliable parallel execution.
+
+Local parallel execution is suitable for small and medium suites. Selenium Grid becomes useful when execution needs to scale across multiple machines, browser combinations, containers, or CI/CD environments.
+
+1. Analyze execution bottlenecks.
+2. Increase parallel execution.
+3. Use Selenium Grid.
+4. Containerize with Docker.
+5. Separate smoke and regression suites.
+6. Execute independent tests concurrently.
+7. Fix flaky tests.
+8. Reduce unnecessary UI validations through APIs.

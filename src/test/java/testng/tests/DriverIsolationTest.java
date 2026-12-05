@@ -18,7 +18,7 @@ public class DriverIsolationTest extends BaseTest {
     private static final Map<String, String> SESSION_BY_THREAD = new ConcurrentHashMap<>();
     private static final Set<String> SEEN_SESSIONS = ConcurrentHashMap.newKeySet();
 
-    @Test(invocationCount = 20, threadPoolSize = 5, groups = {"smoke"})
+    @Test(invocationCount = 20, threadPoolSize = 5)
     public void eachThreadHasItsOwnBrowser() {
         WebDriver driver = DriverFactory.getDriver();
         String session = ((RemoteWebDriver) driver).getSessionId().toString();

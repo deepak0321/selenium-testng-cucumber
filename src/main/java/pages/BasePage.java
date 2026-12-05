@@ -110,7 +110,7 @@ public abstract class BasePage {
     protected WebElement findShadowElement(By hostLocator, By innerLocator) {
         log.debug("Finding shadow element {} inside host {}", innerLocator, hostLocator);
         WebElement host = wait.until(ExpectedConditions.presenceOfElementLocated(hostLocator));
-        return wait.until(_ -> host.getShadowRoot().findElement(innerLocator));
+        return wait.until(d -> host.getShadowRoot().findElement(innerLocator));
     }
 
     // ----------- iframe --------------------

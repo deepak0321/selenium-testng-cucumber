@@ -13,7 +13,10 @@ public class Hooks {
 
     @Before
     public void setup() {
-        DriverFactory.createDriver();
+        String browser = System.getProperty("browser", "chrome");
+
+        DriverFactory.createDriver(browser);
+
         getDriver().get(ConfigReader.getConfigValue("base.url"));
     }
 

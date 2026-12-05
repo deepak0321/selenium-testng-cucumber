@@ -4,14 +4,17 @@ import driver.DriverFactory;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Parameters;
 import utils.ConfigReader;
-
 
 public abstract class BaseTest {
 
     @BeforeMethod(alwaysRun = true)
-    public void setUp() {
-        DriverFactory.createDriver();
+    @Parameters("browser")
+    public void setUp(String browser) {
+
+        DriverFactory.createDriver(browser);
+
         getDriver().get(ConfigReader.getConfigValue("base.url"));
     }
 
