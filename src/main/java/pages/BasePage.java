@@ -1,12 +1,7 @@
 package pages;
 
 import driver.DriverFactory;
-import org.openqa.selenium.By;
-import org.openqa.selenium.NoSuchShadowRootException;
-import org.openqa.selenium.StaleElementReferenceException;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
@@ -14,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import utils.ConfigReader;
 
 import java.time.Duration;
+import java.util.function.Predicate;
 
 public abstract class BasePage {
 
@@ -50,6 +46,11 @@ public abstract class BasePage {
         return wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
 
+    protected WebElement waitForElement(By locator) {
+        log.debug("Waiting for element to be present: {}", locator);
+        return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+    }
+
     // ---------- actions ----------
 
     protected void click(By locator) {
@@ -70,6 +71,7 @@ public abstract class BasePage {
     protected void type(By locator, String value) {
         log.info("Type '{}' into {}", looksSensitive(locator) ? "[MASKED]" : value, locator);
         WebElement element = waitForVisible(locator);
+        click(element);
         element.clear();
         element.sendKeys(value);
     }
@@ -108,6 +110,50 @@ public abstract class BasePage {
     protected WebElement findShadowElement(By hostLocator, By innerLocator) {
         log.debug("Finding shadow element {} inside host {}", innerLocator, hostLocator);
         WebElement host = wait.until(ExpectedConditions.presenceOfElementLocated(hostLocator));
-        return wait.until(d -> host.getShadowRoot().findElement(innerLocator));
+        return wait.until(_ -> host.getShadowRoot().findElement(innerLocator));
     }
+
+    // ----------- iframe --------------------
+
+    protected void switchToFrame(By locator) {
+        wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(locator));
+    }
+
+    protected void switchToParent() {
+        driver.switchTo().parentFrame();
+    }
+
+    protected void switchToMainContent() {
+        driver.switchTo().defaultContent();
+    }
+
+    // ------------ Windows & Tabs ---------------
+
+    protected String getCurrentWindow() {
+        return driver.getWindowHandle();
+    }
+
+    protected void switchToWindow(Predicate<WebDriver> condition) {
+
+        wait.until(driver -> {
+
+            for (String handle : driver.getWindowHandles()) {
+
+                driver.switchTo().window(handle);
+
+                if (condition.test(driver)) {
+                    return true;
+                }
+            }
+
+            return false;
+        });
+    }
+
+    // ------------- Alerts -----------------------
+    protected Alert waitForAlert() {
+        return wait.until(ExpectedConditions.alertIsPresent());
+    }
+
+
 }

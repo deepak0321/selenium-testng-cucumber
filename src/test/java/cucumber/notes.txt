@@ -1,0 +1,42 @@
+Feature Files
+      ↓
+Step Definitions
+      ↓
+TestContext (PicoContainer)
+      ↓
+PageObjectManager
+      ↓
+Page Objects
+      ↓
+DriverFactory (ThreadLocal)
+      ↓
+WebDriver
+
+PicoContainer -> Dependency Injection framework used by Cucumber.
+
+Without PicoContainer:
+
+Java
+static variable
+singleton
+
+Bad practice.
+
+Solution:
+
+Java
+TestContext
+
+shared across the scenario.
+
+Behavior-Driven Development (BDD) provides the most value when there are multiple stakeholders involved in defining and validating requirements.
+
+BDD is justified when feature files serve as a communication artifact for the business and are actively read by non-developers. If Product Owners, Business Analysts, or clients never look at the feature files, then Cucumber is often just extra infrastructure around normal automation tests
+
+shared understanding, living specification:where traceability from requirement to test matters
+misunderstood requirements are a bigger source of rework than bugs in the code
+collaboration benefit. 
+Gherkin earns its keep when the people who define behavior (product owners, BAs, domain experts) actually read, write, or review the scenarios, ideally before development starts
+Do scenarios describe behavior or mechanics?
+limited set of business-critical, rule-heavy journeys where stakeholders genuinely participate
+

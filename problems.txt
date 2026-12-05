@@ -3,3 +3,4 @@
 3) UnreachableBrowserException -> Running in parallel without ThreadLocal WebDriver
 4) ElementClickInterceptedException -> Intercepting Element While Clicking
 5) StaleElementReferenceException: stale element reference: stale element not found in the current frame
+6) ElementNotInteractableException: element not interactable - After Switching to iframe the input box is not focused : tried interaction click it worked.
